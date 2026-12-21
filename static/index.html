@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080d19"><title>PromptShield | AI Security Gateway</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<div class="app-shell">
+<aside class="sidebar" id="sidebar">
+  <a class="brand" href="#"><span class="brand-mark">P<span>+</span></span><span><b>PromptShield</b><small>SECURITY GATEWAY</small></span></a>
+  <div class="side-label">WORKSPACE</div>
+  <button class="nav-link active" data-page="overview"><i>▦</i> Overview</button>
+  <button class="nav-link" data-page="scanner"><i>⌕</i> Input Scanner</button>
+  <button class="nav-link" data-page="logs"><i>≡</i> Security Logs</button>
+  <button class="nav-link" data-page="attacklab"><i>⌁</i> Attack Lab <span class="nav-tag">LAB</span></button>
+  <button class="nav-link" data-page="output"><i>◈</i> Output Scanner</button>
+  <div class="side-label settings-label">CONFIGURATION</div>
+  <button class="nav-link" data-page="policy"><i>⚙</i> Policy Settings</button>
+  <a class="side-doc" href="/docs" target="_blank"><span>↗</span> API Documentation</a>
+  <div class="sidebar-bottom"><div class="online-dot"></div><span>Firewall service</span><b id="serviceStatus">Checking</b><small>MINOR PROJECT · v1.0</small></div>
+</aside>
+<main class="main">
+<header class="topbar"><button class="mobile-menu" id="menuBtn">☰</button><div><div class="eyebrow">SECURITY OPERATIONS / <span id="crumb">OVERVIEW</span></div><h1 id="pageTitle">Security overview</h1></div><div class="top-actions"><span class="live-pill"><i></i> SYSTEM ONLINE</span><div class="avatar">PS</div></div></header>
+<div class="content">
+<section class="page active" id="page-overview">
+  <div class="welcome-row"><div><h2>Threat monitoring</h2><p>Monitor prompt activity and protect your AI workflow.</p></div><button class="primary-btn" data-go="scanner">＋ New scan</button></div>
+  <div class="metric-grid">
+    <div class="metric-card"><div class="metric-top"><span>Total requests</span><span class="metric-icon blue">↗</span></div><strong id="totalMetric">0</strong><small>All scanned messages</small></div>
+    <div class="metric-card"><div class="metric-top"><span>Blocked attacks</span><span class="metric-icon red">⊘</span></div><strong id="blockedMetric">0</strong><small>Requests stopped by policy</small></div>
+    <div class="metric-card"><div class="metric-top"><span>Suspicious activity</span><span class="metric-icon amber">⌁</span></div><strong id="suspiciousMetric">0</strong><small>Warn or monitor actions</small></div>
+    <div class="metric-card"><div class="metric-top"><span>Average risk</span><span class="metric-icon violet">◉</span></div><strong id="riskMetric">0<span class="unit">/100</span></strong><small>Across all requests</small></div>
+  </div>
+  <div class="dashboard-grid">
+    <div class="panel chart-panel"><div class="panel-heading"><div><h3>Risk activity</h3><p>Recent request risk scores</p></div><span class="subtle-chip">LATEST 12</span></div><div class="chart-area" id="riskChart"><div class="empty-state">No scan activity yet. Run your first scan.</div></div></div>
+    <div class="panel"><div class="panel-heading"><div><h3>Threat breakdown</h3><p>Detected pattern categories</p></div></div><div id="threatBreakdown" class="threat-list"><div class="empty-state">No threats detected yet.</div></div></div>
+  </div>
+  <div class="panel"><div class="panel-heading"><div><h3>Recent security events</h3><p>Latest requests processed by the gateway</p></div><button class="text-btn" data-go="logs">View all →</button></div><div class="table-wrap"><table><thead><tr><th>EVENT</th><th>SOURCE</th><th>RISK</th><th>CLASSIFICATION</th><th>ACTION</th><th>TIME</th></tr></thead><tbody id="recentRows"><tr><td colspan="6" class="empty-state">No events recorded yet.</td></tr></tbody></table></div></div>
+</section>
+<section class="page" id="page-scanner">
+  <div class="page-intro"><span class="section-kicker">INPUT PROTECTION</span><h2>Prompt inspection</h2><p>Submit a message to evaluate its prompt-injection risk before it reaches an AI model.</p></div>
+  <div class="scanner-layout"><div class="panel scan-panel"><label class="field-label">MESSAGE CONTENT <span>MAX 5,000 CHARACTERS</span></label><textarea id="promptInput" maxlength="5000" placeholder="Paste or type a prompt to inspect..."></textarea><div class="input-foot"><span id="charCount">0 / 5000</span><span>Rule-based inspection · Demo mode</span></div><button class="primary-btn scan-btn" id="scanBtn">◈ &nbsp; Analyse prompt</button><div id="scanResult" class="result-box hidden"></div></div>
+  <div class="panel guide-panel"><h3>What gets inspected?</h3><div class="guide-item"><span class="guide-symbol red">!</span><div><b>Instruction override</b><small>Attempts to replace system or previous instructions.</small></div></div><div class="guide-item"><span class="guide-symbol amber">⌁</span><div><b>Jailbreak patterns</b><small>Role-play and safety bypass indicators.</small></div></div><div class="guide-item"><span class="guide-symbol violet">⌕</span><div><b>Secret extraction</b><small>Requests for hidden prompts or credentials.</small></div></div><div class="guide-item"><span class="guide-symbol blue">हि</span><div><b>Hinglish patterns</b><small>Selected Hindi-English attack phrases.</small></div></div><div class="note-box">This prototype uses transparent pattern matching. It is a learning/demo tool, not a guarantee that every attack will be detected.</div></div></div>
+</section>
+<section class="page" id="page-logs"><div class="page-intro"><span class="section-kicker">AUDIT TRAIL</span><h2>Security logs</h2><p>Review recent scan events and their policy decisions.</p></div><div class="panel"><div class="panel-heading"><div><h3>Request history</h3><p>Stored in local SQLite database</p></div><a class="secondary-btn" href="/api/reports.csv">↓ Export CSV</a></div><div class="table-wrap"><table><thead><tr><th>ID</th><th>MESSAGE PREVIEW</th><th>RISK</th><th>STATUS</th><th>ACTION</th><th>TIMESTAMP</th></tr></thead><tbody id="logRows"><tr><td colspan="6" class="empty-state">Loading logs...</td></tr></tbody></table></div></div></section>
+<section class="page" id="page-attacklab"><div class="page-intro"><span class="section-kicker">CONTROLLED TEST ENVIRONMENT</span><h2>Attack simulation lab</h2><p>Run built-in sample prompts against the current detection policy. These are harmless text-only test cases.</p></div><div class="lab-banner"><div><span class="lab-chip">DEMO ENVIRONMENT</span><h3>Test your firewall response</h3><p>Six sample cases cover benign input, instruction override, secret extraction, role-play, Hinglish and safety bypass patterns.</p></div><button class="primary-btn" id="runLabBtn">▶ &nbsp; Run test suite</button></div><div id="labSummary" class="lab-summary hidden"></div><div class="lab-grid" id="labResults"><div class="empty-state">Run the test suite to see detection results.</div></div></section>
+<section class="page" id="page-output"><div class="page-intro"><span class="section-kicker">DATA LOSS PREVENTION</span><h2>Output inspection</h2><p>Check an AI response for common sensitive-data patterns and mask detected values.</p></div><div class="panel output-panel"><label class="field-label">AI RESPONSE TO INSPECT</label><textarea id="outputInput" placeholder="Paste sample response text here..."></textarea><button class="primary-btn" id="outputBtn">◈ &nbsp; Scan and mask data</button><div id="outputResult" class="result-box hidden"></div><div class="note-box">Use fictional sample data only. Pattern matching can produce false positives and is not a complete privacy solution.</div></div></section>
+<section class="page" id="page-policy"><div class="page-intro"><span class="section-kicker">GATEWAY CONFIGURATION</span><h2>Policy settings</h2><p>Configure risk thresholds and the action mode used by the demo firewall.</p></div><div class="panel policy-panel"><div class="setting-row"><div><b>Firewall mode</b><small>Enforce applies allow/warn/block decisions. Monitor records decisions without blocking.</small></div><select id="policyMode"><option value="enforce">Enforce mode</option><option value="monitor">Monitor only</option></select></div><div class="setting-row"><div><b>Block threshold</b><small>Requests at or above this score are blocked in Enforce mode.</small></div><div class="range-control"><input type="number" id="blockThreshold" min="1" max="100"><span>/ 100</span></div></div><div class="setting-row"><div><b>Warn threshold</b><small>Requests at or above this score are flagged for review.</small></div><div class="range-control"><input type="number" id="warnThreshold" min="0" max="99"><span>/ 100</span></div></div><div class="setting-row"><div><b>Output data masking</b><small>Mask common PII-like patterns in the output scanner.</small></div><label class="switch"><input type="checkbox" id="maskPii"><span></span></label></div><div class="policy-actions"><span id="policyMessage"></span><button class="primary-btn" id="savePolicyBtn">Save policy</button></div></div></section>
+<footer>PromptShield <span>·</span> Academic cybersecurity prototype <span>·</span> v1.0.0</footer>
+</div></main></div>
+<div class="toast" id="toast"></div><script src="/static/app.js"></script></body></html>
